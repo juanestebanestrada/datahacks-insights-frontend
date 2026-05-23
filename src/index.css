@@ -1,0 +1,179 @@
+/* =====================================================
+   DataHacks Insights — Global Styles
+   ===================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  --color-bg:        #0d1117;
+  --color-surface:   #161b22;
+  --color-border:    #30363d;
+  --color-accent:    #238636;
+  --color-accent-h:  #2ea043;
+  --color-text:      #c9d1d9;
+  --color-text-muted:#8b949e;
+  --color-white:     #f0f6fc;
+  --radius:          8px;
+  --shadow:          0 4px 16px rgba(0,0,0,0.4);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--color-bg);
+  color: var(--color-text);
+  min-height: 100vh;
+}
+
+/* --- Navbar ----------------------------------------- */
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 2rem;
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.navbar__brand {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--color-white);
+  letter-spacing: 0.5px;
+}
+
+.navbar__links {
+  list-style: none;
+  display: flex;
+  gap: 1.5rem;
+}
+
+.navbar__links a {
+  color: var(--color-text-muted);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+
+.navbar__links a:hover { color: var(--color-accent-h); }
+
+/* --- Main ------------------------------------------- */
+.main-content {
+  max-width: 1100px;
+  margin: 2rem auto;
+  padding: 0 1.5rem;
+}
+
+/* --- Dashboard -------------------------------------- */
+.dashboard h2, .player-stats h2 {
+  font-size: 1.5rem;
+  color: var(--color-white);
+  margin-bottom: 1.5rem;
+}
+
+.dashboard__notice {
+  background: #1f2937;
+  border-left: 3px solid #f59e0b;
+  padding: .75rem 1rem;
+  border-radius: var(--radius);
+  color: #fcd34d;
+  margin-bottom: 1.5rem;
+  font-size: .9rem;
+}
+
+.dashboard__loading { color: var(--color-text-muted); font-style: italic; }
+
+/* --- Player Grid ------------------------------------ */
+.player-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1.25rem;
+}
+
+/* --- Player Card ------------------------------------ */
+.player-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.player-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+}
+
+.player-card__header {
+  background: var(--color-accent);
+  padding: .5rem 1rem;
+}
+
+.player-card__position {
+  font-size: .75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #fff;
+}
+
+.player-card__body {
+  padding: 1rem;
+}
+
+.player-card__name {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-white);
+  margin-bottom: .75rem;
+}
+
+.player-card__stats { display: flex; gap: 1rem; }
+
+.stat { display: flex; flex-direction: column; align-items: center; }
+
+.stat__label {
+  font-size: .7rem;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  letter-spacing: .8px;
+}
+
+.stat__value {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--color-accent-h);
+}
+
+/* --- Stats Table ------------------------------------ */
+.stats-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--color-surface);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+.stats-table th, .stats-table td {
+  padding: .85rem 1.25rem;
+  text-align: center;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.stats-table th {
+  background: #1c2128;
+  font-size: .8rem;
+  text-transform: uppercase;
+  letter-spacing: .8px;
+  color: var(--color-text-muted);
+}
+
+.stats-table td:first-child { text-align: left; color: var(--color-white); font-weight: 500; }
+
+.stats-table tr:last-child td { border-bottom: none; }
